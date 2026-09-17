@@ -28,3 +28,6 @@ Thumbs.db
 # Data (mostly excluded - per-folder README notes which are kept)
 *.xlsx
 *.xls
+
+# OMC 세션 상태 (커밋 금지)
+.omc/
