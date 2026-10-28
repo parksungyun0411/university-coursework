@@ -57,7 +57,7 @@
 코드는 대부분 학생 때 작성한 그대로다. 다만 졸업 뒤인 2026-05-24에 저장소를 올리면서 아래 파일을 고쳤다(커밋 `84ceed8`, `85d8a79`). 고치기 전 상태는 첫 커밋 `60e3fc5`에서 볼 수 있다.
 
 - `1-2-java-programming/quiz_ProgrammingLang.java`: 시험 때 끝내지 못한 답안은 문법 오류가 많아 컴파일되지 않았다. 의도를 추정해 파일 전체를 새로 작성했으므로, 지금 파일은 학생 때 쓴 코드가 아니다(2026-10-28에 파일 첫머리에도 같은 내용을 적었다).
-- `1-2-java-programming/final_exam.java`: 클래스 선언만 있는 미완성 파일. 인코딩을 EUC-KR에서 UTF-8로 바꾸고, 컴파일되지 않던 클래스 이름을 고치고, 설명 주석을 붙였다.
+- `1-2-java-programming/final_exam.java`: 클래스 선언만 있는 미완성 파일. 파일 이름을 `final.java`에서 바꾸고, 인코딩을 EUC-KR에서 UTF-8로 바꾸고, import 문에 빠진 세미콜론을 붙이고, 클래스 이름에서 한글을 빼고, 설명 주석을 붙였다.
 - `1-2-java-programming/hw2.java`, `hw3.java`: 클래스 이름에 맞게 파일 이름을 바꾸고 `package` 선언을 지웠다.
 - `2-2-algorithms/prim_cpp.cpp`: `<bits/stdc++.h>`를 표준 헤더로 바꿨다. 이때 EUC-KR 한글 주석 두 줄이 깨졌고, 2026-10-28에 원래 문구를 UTF-8로 되살렸다.
 - `2-2-database/btree.hpp`, `page.hpp`: 강의에서 받은 헤더가 저장소에 없어서 `.cpp`를 보고 새로 만든 헤더다. 원래 헤더와 다를 수 있다.
