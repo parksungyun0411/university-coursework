@@ -129,7 +129,7 @@ int main()
 }
 
 
-/* ���̸� ����ϴ� dijkstra
+/* 길이를 기억하는 dijkstra
 #include <bits/stdc++.h>
 #include <cstdio>
 
@@ -261,7 +261,7 @@ int main()
 }
 */
 
-/*��θ� ����ϴ� dijkstra
+/*경로를 기억하는 dijkstra
 #include <bits/stdc++.h>
 #include <cstdio>
 

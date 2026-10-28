@@ -7,8 +7,10 @@ Python으로 통계 기법 구현 - 확률 분포, 가설 검정, 회귀.
 | `hw2.py` | 과제 2 |
 | `hw3.py` | 과제 3 |
 | `final_notebook.ipynb` | 기말 (Jupyter Notebook) - 종합 통계 분석 |
-| `source_notes.txt` | 강의 노트 |
+| `source_notes.txt` | 노트북용 import·설정 코드 조각 (강의 노트 아님) |
 
 ```bash
 jupyter notebook final_notebook.ipynb
 ```
+
+> 기말 노트북은 작성 당시 바탕화면 경로의 `data.csv`(기상청 기온 자료)와 `data1.csv`(온실가스 배출량 자료)를 읽는다. 두 파일은 저장소에 없다.

@@ -1,6 +1,6 @@
 # University Coursework
 
-건국대학교 스마트ICT융합공학과 학부 과정 (2020~2025) 동안 작성한 과제/실습 코드 모음.
+건국대학교 스마트ICT융합공학과(주전공)·응용통계학과(복수전공) 학부 과정 (2020~2025) 동안 작성한 과제/실습 코드 모음.
 
 규모가 큰 졸업 프로젝트 및 팀 프로젝트는 별도 저장소로 분리되어 있다:
 
@@ -13,22 +13,22 @@
 |------|------|------|----------|------|
 | 1-1 | [`1-1-c-programming`](./1-1-c-programming) | C 프로그래밍 | C 기본 문법, 포인터, 배열, 중간/기말 코드 | C |
 | 1-2 | [`1-2-python-basics`](./1-2-python-basics) | 프로그래밍을 통한 문제해결 | 조건문·반복문·함수 등 Python 입문 과제 | Python |
-| 1-2 | [`1-2-java-programming`](./1-2-java-programming) | Java 프로그래밍 | OOP 기본 (상속/다형성), 기말 과제 | Java |
+| 1-2 | [`1-2-java-programming`](./1-2-java-programming) | Java 프로그래밍 | 배열·Vector 과제, 추상 클래스 퀴즈(2026년 재작성), 미완성 기말 과제 | Java |
 | 2-1 | [`2-1-data-structures`](./2-1-data-structures) | 자료구조 및 알고리즘 | Linked List, Stack, Queue 직접 구현 | C |
 | 2-1 | [`2-1-system-programming`](./2-1-system-programming) | 시스템 프로그래밍 | fork/pipe 프로세스 통신, 파일 I/O | C |
 | 2-2 | [`2-2-algorithms`](./2-2-algorithms) | 알고리즘 | Prim, Dijkstra, Cut Vertex | Java, C++ |
 | 2-2 | [`2-2-database`](./2-2-database) | 데이터베이스 | B+Tree, Slotted Page (DBMS 내부 구조) | C++ |
 | 3-1 | [`3-1-statistical-computing`](./3-1-statistical-computing) | 통계전산처리 | Python 통계 기법 구현 (확률분포·검정·회귀) | Python, Jupyter |
-| 4-1 | [`4-1-regression-analysis`](./4-1-regression-analysis) | 회귀분석 텀 프로젝트 | 축구 선수 데이터 회귀 모델링 | R |
-| 4-2 | [`4-2-nonparametric-statistics`](./4-2-nonparametric-statistics) | 비모수통계학 | 부호/순위 검정, KDE, 비모수 회귀 | R |
-| 4-2 | [`4-2-multivariate-analysis`](./4-2-multivariate-analysis) | 다변량 자료분석 | PCA, 인자/군집/판별 분석 | R |
+| 4-1 | [`4-1-regression-analysis`](./4-1-regression-analysis) | 회귀분석 텀 프로젝트 | 축구 팀 시즌 기록으로 승점을 예측하는 다중회귀 | R |
+| 4-2 | [`4-2-nonparametric-statistics`](./4-2-nonparametric-statistics) | 비모수통계학 | 부트스트랩, Kruskal-Wallis 검정, loess·커널 회귀, 의사결정나무 | R |
+| 4-2 | [`4-2-multivariate-analysis`](./4-2-multivariate-analysis) | 다변량 자료분석 | 인자분석, 판별분석(LDA·QDA, Fisher 판별) | R |
 
 ## 학기별 학습 내용
 
 ### 1학년 (2020)
 - **1-1 C 프로그래밍**: C 기본 문법, 포인터, 배열, 함수, 중간/기말 시험 코드
 - **1-2 Python**: 알고리즘 사고와 기본 문법 (6주차 과제 등)
-- **1-2 Java**: 객체지향 기본, 상속/다형성 (기말 과제 포함)
+- **1-2 Java**: 배열과 `Vector`를 쓰는 과제 2개, 추상 클래스와 하위 클래스를 다룬 퀴즈(2026년에 다시 작성), 미완성 기말 과제
 
 ### 2학년 (2023)
 - **2-1 자료구조**: Linked List, Stack, Queue를 C로 직접 구현
@@ -41,17 +41,29 @@
 - *(별도 저장소)* **3-1 네트워크 프로그래밍**: Java Socket 라이어 게임
 
 ### 4학년 (2025)
-- **4-1 회귀분석 텀 프로젝트**: 축구 선수 데이터를 활용한 회귀 모델링 (R)
-- **4-2 비모수통계학**: 부호검정, 순위검정, 커널 밀도 추정, KDE, 비모수 회귀 (R)
-- **4-2 다변량 자료분석**: PCA, 인자분석, 군집분석, 판별분석 (R)
+- **4-1 회귀분석 텀 프로젝트**: 축구 팀의 시즌 기록(득실차, 득점, 경기당 슈팅, 점유율, 패스, 공중볼 경합 승리)으로 시즌 승점을 예측하는 다중회귀 (R)
+- **4-2 비모수통계학**: 모수·비모수 부트스트랩, Kruskal-Wallis 검정, loess·커널 회귀, 의사결정나무 (R). 윌콕슨 검정 문항(hw1)은 검정까지 풀지 않음
+- **4-2 다변량 자료분석**: 인자분석, 판별분석 (R)
 - *(별도 저장소)* **4-2 졸업 프로젝트**: 제주어 다중감정분류
 
 ## 사용 방법
 
-각 폴더의 README를 참고. 대부분 단독 실행 가능한 학습용 스크립트이며, 강의용 데이터셋이 필요한 경우 폴더별로 명시.
+각 폴더의 README를 참고. 대부분 학습용 스크립트이며, 그대로는 실행되지 않는 파일과 저장소에 없는 데이터는 폴더별 README에 적었다.
 
 ## 메모
 
-학부 과정 학습 기록 보관 + 포트폴리오 목적. 코드는 학생 시절 작성한 것 그대로이며, 일부 한국어 변수명/주석/파일명을 포함.
+학부 과정 학습 기록 보관 + 포트폴리오 목적. 일부 한국어 변수명/주석/파일명을 포함.
 
-학번이 일부 파일명에 남아있는데, 본인의 작품임을 증명하기 위해 의도적으로 그대로 둠.
+코드는 대부분 학생 때 작성한 그대로다. 다만 졸업 뒤인 2026-05-24에 저장소를 올리면서 아래 파일을 고쳤다(커밋 `84ceed8`, `85d8a79`). 고치기 전 상태는 첫 커밋 `60e3fc5`에서 볼 수 있다.
+
+- `1-2-java-programming/quiz_ProgrammingLang.java`: 시험 때 끝내지 못한 답안은 문법 오류가 많아 컴파일되지 않았다. 의도를 추정해 파일 전체를 새로 작성했으므로, 지금 파일은 학생 때 쓴 코드가 아니다(2026-10-28에 파일 첫머리에도 같은 내용을 적었다).
+- `1-2-java-programming/final_exam.java`: 클래스 선언만 있는 미완성 파일. 인코딩을 EUC-KR에서 UTF-8로 바꾸고, 컴파일되지 않던 클래스 이름을 고치고, 설명 주석을 붙였다.
+- `1-2-java-programming/hw2.java`, `hw3.java`: 클래스 이름에 맞게 파일 이름을 바꾸고 `package` 선언을 지웠다.
+- `2-2-algorithms/prim_cpp.cpp`: `<bits/stdc++.h>`를 표준 헤더로 바꿨다. 이때 EUC-KR 한글 주석 두 줄이 깨졌고, 2026-10-28에 원래 문구를 UTF-8로 되살렸다.
+- `2-2-database/btree.hpp`, `page.hpp`: 강의에서 받은 헤더가 저장소에 없어서 `.cpp`를 보고 새로 만든 헤더다. 원래 헤더와 다를 수 있다.
+- `3-1-statistical-computing/hw2.py`: scipy에서 없어진 `sp.sum` 등 4곳을 numpy 함수로 바꿨다.
+- `4-2-nonparametric-statistics/final.R`: Windows 절대 경로를 상대 경로로 바꿨다.
+
+그 밖의 실행 오류(예: Java Prim·Dijkstra의 예외, R 스크립트·노트북의 Windows 경로)는 고치지 않고 폴더별 README에 적어 두었다.
+
+학번이 일부 파일명과 주석에 들어 있는데, 본인 과제임을 표시하려고 그대로 둠. 자바 파일 세 개는 원래 클래스 이름에 학번이 있었고, 2026-05-24에 파일명을 클래스 이름에 맞추면서 파일명에도 붙었다.
