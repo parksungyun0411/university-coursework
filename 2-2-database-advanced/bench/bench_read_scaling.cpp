@@ -1,7 +1,6 @@
-// Why reads do not speed up with more threads: compares threads reading one shared database with
-// threads that each read a database of their own. Both run the same code on the same data size,
-// so the difference is the cost of sharing (every lookup writes to the latch words of the anchor
-// and root pages, and that cache line moves between cores).
+// How much reads lose by sharing: compares threads reading one shared database with threads that
+// each read a database of their own. Both run the same code on the same data size. The result does
+// not say which shared part costs how much (latch words, shard locks, statistics counters).
 #include <algorithm>
 #include <chrono>
 #include <cstdio>
@@ -15,6 +14,7 @@
 #include <unistd.h>
 
 #include "db.hpp"
+#include "run_info.hpp"
 
 using namespace kvdb;
 
@@ -44,7 +44,7 @@ double run(const std::vector<std::unique_ptr<Db>>& dbs, bool shared, int threads
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
   const std::string dir =
       std::filesystem::temp_directory_path().string() + "/kvdb-reads-" + std::to_string(::getpid());
   std::filesystem::create_directories(dir);
@@ -59,9 +59,10 @@ int main() {
     std::shuffle(keys.begin(), keys.end(), std::mt19937_64(static_cast<uint64_t>(d)));
     for (uint64_t k : keys) dbs.back()->put(k, k);
   }
-  double load[3];
-  getloadavg(load, 3);
-  std::printf("load average %.2f, %d reps, median (min-max) reads/s\n\n", load[0], kReps);
+  print_run_info(argc, argv);
+  std::printf("keys %llu, reps %d, reads per thread %llu; reads/s as median (min-max)\n\n",
+              static_cast<unsigned long long>(kKeys), kReps,
+              static_cast<unsigned long long>(kReadsPerThread));
   std::printf("| threads | one shared database | one database per thread |\n|---:|---:|---:|\n");
   for (int threads = 1; threads <= kMaxThreads; threads *= 2) {
     std::vector<double> v[2];

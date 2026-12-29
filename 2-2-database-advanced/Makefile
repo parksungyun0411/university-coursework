@@ -3,7 +3,8 @@
 # make tsan   the concurrency test under ThreadSanitizer
 # make bench  throughput measurement, 1/2/4/8 threads (writes tens of GB of log in total;
 #             BENCH_ARGS="--dir PATH ..." picks another disk)
-# make bench-read  why reads do not speed up with threads
+# make bench-read  threads reading one database against one database per thread
+# make mutants  put nine defects into the engine, one at a time, and expect the tests to notice
 # make check  test + asan + tsan
 
 CXX := clang++
@@ -30,10 +31,10 @@ build/$(1)/test_%: tests/test_%.cpp $$($(1)_OBJ) $$(TEST_HDR)
 endef
 $(foreach v,rel asan tsan bench,$(eval $(call variant,$(v))))
 
-build/bench/bench_%: bench/bench_%.cpp $(bench_OBJ)
+build/bench/bench_%: bench/bench_%.cpp bench/run_info.hpp $(bench_OBJ)
 	$(CXX) $(BASE) $(bench_FLAGS) $< $(bench_OBJ) -o $@
 
-.PHONY: all test asan tsan bench bench-read check clean
+.PHONY: all test asan tsan bench bench-read check mutants clean
 .SECONDARY:
 all: $(addprefix build/rel/,$(TESTS)) build/bench/bench_throughput build/bench/bench_read_scaling
 
@@ -56,6 +57,9 @@ bench-read: build/bench/bench_read_scaling
 	./$<
 
 check: test asan tsan
+
+mutants:
+	python3 tests/mutation_check.py
 
 clean:
 	rm -rf build

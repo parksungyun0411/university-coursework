@@ -1,0 +1,43 @@
+command: bench/log_lock.sh /Volumes/kvdbram 9
+date: 2026-12-29 16:02:11 +0900
+machine: Apple M4, 10 cores (4 performance + 6 efficiency), 16 GiB, macOS 26.6.2
+load average at start: 3.20 4.07 5.47
+
+write workload, 8 threads, 2000000 operations per run, ops/s
+rep 1 before 447378
+rep 1 after 575684
+rep 2 before 427581
+rep 2 after 589714
+rep 3 before 454055
+rep 3 after 597184
+rep 4 before 420200
+rep 4 after 535467
+rep 5 before 425271
+rep 5 after 537306
+rep 6 before 408614
+rep 6 after 528118
+rep 7 before 473708
+rep 7 after 608892
+rep 8 before 417771
+rep 8 after 497758
+rep 9 before 377678
+rep 9 after 502840
+before: median 425271, min 377678, max 473708
+after: median 537306, min 497758, max 608892
+
+before: where threads wait for a mutex (sample, 4 s, 8 threads)
+samples of worker threads: 23784, waiting for a mutex: 14908 (63%)
+    7380   49.5% of waits  kvdb::Wal::append
+    6766   45.4% of waits  kvdb::Wal::bytes_since_reset
+     404    2.7% of waits  std::__shared_mutex_base::unlock_shared
+     331    2.2% of waits  std::__shared_mutex_base::lock_shared
+      22    0.1% of waits  kvdb::Wal::write_buffered
+       5    0.0% of waits  std::__shared_mutex_base::lock
+
+after: where threads wait for a mutex (sample, 4 s, 8 threads)
+samples of worker threads: 23640, waiting for a mutex: 14573 (62%)
+   14035   96.3% of waits  kvdb::Wal::append
+     415    2.8% of waits  std::__shared_mutex_base::unlock_shared
+      64    0.4% of waits  kvdb::Wal::write_buffered
+      58    0.4% of waits  std::__shared_mutex_base::lock_shared
+       1    0.0% of waits  std::__shared_mutex_base::lock

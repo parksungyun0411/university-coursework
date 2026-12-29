@@ -1,0 +1,109 @@
+machine: Apple M4, 10 cores (4 performance + 6 efficiency), 16 GiB, macOS 26.6.2
+load average at start: 8.45 9.82 7.56
+keys 200000, reps 5, ops per run: read 4000000, mixed 2000000, write 400000, sync 40000
+rep 0: loaded 200000 keys in 0.54 s (height 3, 1067 leaves)
+  read  1 threads:    6415952 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  2 threads:    3585868 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  4 threads:    5863358 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  8 threads:    4642960 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  mixed 1 threads:    2945143 ops/s  (pessimistic writes 120, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 2 threads:    3914550 ops/s  (pessimistic writes 107, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 4 threads:    2688247 ops/s  (pessimistic writes 92, sibling retries 0, checkpoints 6, log fsyncs 6)
+  mixed 8 threads:    3181124 ops/s  (pessimistic writes 80, sibling retries 0, checkpoints 5, log fsyncs 5)
+  write 1 threads:     434604 ops/s  (pessimistic writes 255, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 2 threads:     195830 ops/s  (pessimistic writes 320, sibling retries 0, checkpoints 16, log fsyncs 16)
+  write 4 threads:     106378 ops/s  (pessimistic writes 222, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 8 threads:     150105 ops/s  (pessimistic writes 192, sibling retries 0, checkpoints 15, log fsyncs 15)
+  sync  1 threads:      11937 ops/s  (pessimistic writes 22, sibling retries 0, checkpoints 1, log fsyncs 32560)
+  sync  2 threads:      30442 ops/s  (pessimistic writes 24, sibling retries 0, checkpoints 1, log fsyncs 24035)
+  sync  4 threads:      41905 ops/s  (pessimistic writes 11, sibling retries 0, checkpoints 2, log fsyncs 19030)
+  sync  8 threads:      42275 ops/s  (pessimistic writes 21, sibling retries 0, checkpoints 1, log fsyncs 14908)
+rep 1: loaded 200000 keys in 0.92 s (height 3, 1072 leaves)
+  read  2 threads:    5255930 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  4 threads:    4844434 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  8 threads:    5201403 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  1 threads:    7107943 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  mixed 2 threads:    5164198 ops/s  (pessimistic writes 176, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 4 threads:    6374622 ops/s  (pessimistic writes 129, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 8 threads:    4344717 ops/s  (pessimistic writes 84, sibling retries 0, checkpoints 6, log fsyncs 6)
+  mixed 1 threads:    4044217 ops/s  (pessimistic writes 82, sibling retries 0, checkpoints 5, log fsyncs 5)
+  write 2 threads:     175916 ops/s  (pessimistic writes 282, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 4 threads:      82418 ops/s  (pessimistic writes 301, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 8 threads:      79710 ops/s  (pessimistic writes 249, sibling retries 0, checkpoints 16, log fsyncs 16)
+  write 1 threads:      67116 ops/s  (pessimistic writes 257, sibling retries 0, checkpoints 15, log fsyncs 15)
+  sync  2 threads:      41877 ops/s  (pessimistic writes 17, sibling retries 0, checkpoints 1, log fsyncs 23960)
+  sync  4 threads:      42227 ops/s  (pessimistic writes 21, sibling retries 0, checkpoints 1, log fsyncs 18862)
+  sync  8 threads:      29760 ops/s  (pessimistic writes 8, sibling retries 0, checkpoints 2, log fsyncs 16085)
+  sync  1 threads:      15905 ops/s  (pessimistic writes 13, sibling retries 0, checkpoints 1, log fsyncs 24180)
+rep 2: loaded 200000 keys in 0.80 s (height 3, 1081 leaves)
+  read  4 threads:    7403092 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  8 threads:    5691032 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  1 threads:    5737563 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  2 threads:    4588940 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  mixed 4 threads:    3404171 ops/s  (pessimistic writes 234, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 8 threads:    4134246 ops/s  (pessimistic writes 100, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 1 threads:    1496039 ops/s  (pessimistic writes 56, sibling retries 0, checkpoints 6, log fsyncs 6)
+  mixed 2 threads:    4357442 ops/s  (pessimistic writes 51, sibling retries 0, checkpoints 5, log fsyncs 5)
+  write 4 threads:     141854 ops/s  (pessimistic writes 289, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 8 threads:      69272 ops/s  (pessimistic writes 291, sibling retries 0, checkpoints 16, log fsyncs 16)
+  write 1 threads:     129487 ops/s  (pessimistic writes 232, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 2 threads:      83635 ops/s  (pessimistic writes 255, sibling retries 0, checkpoints 15, log fsyncs 15)
+  sync  4 threads:      25458 ops/s  (pessimistic writes 24, sibling retries 0, checkpoints 1, log fsyncs 22293)
+  sync  8 threads:      16319 ops/s  (pessimistic writes 25, sibling retries 0, checkpoints 1, log fsyncs 21292)
+  sync  1 threads:      29840 ops/s  (pessimistic writes 29, sibling retries 0, checkpoints 2, log fsyncs 29452)
+  sync  2 threads:      36144 ops/s  (pessimistic writes 21, sibling retries 0, checkpoints 1, log fsyncs 20111)
+rep 3: loaded 200000 keys in 2.96 s (height 3, 1079 leaves)
+  read  8 threads:    4209319 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  1 threads:    4948103 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  2 threads:    4262330 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  4 threads:    5181639 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  mixed 8 threads:    2435586 ops/s  (pessimistic writes 213, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 1 threads:    1902711 ops/s  (pessimistic writes 102, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 2 threads:    1302017 ops/s  (pessimistic writes 109, sibling retries 0, checkpoints 6, log fsyncs 6)
+  mixed 4 threads:    4015921 ops/s  (pessimistic writes 109, sibling retries 0, checkpoints 5, log fsyncs 5)
+  write 8 threads:     134210 ops/s  (pessimistic writes 338, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 1 threads:      90895 ops/s  (pessimistic writes 325, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 2 threads:      86574 ops/s  (pessimistic writes 206, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 4 threads:      88697 ops/s  (pessimistic writes 188, sibling retries 0, checkpoints 14, log fsyncs 14)
+  sync  8 threads:      29508 ops/s  (pessimistic writes 28, sibling retries 0, checkpoints 1, log fsyncs 19162)
+  sync  1 threads:      26500 ops/s  (pessimistic writes 18, sibling retries 0, checkpoints 1, log fsyncs 31676)
+  sync  2 threads:      18034 ops/s  (pessimistic writes 14, sibling retries 0, checkpoints 2, log fsyncs 22337)
+  sync  4 threads:      50448 ops/s  (pessimistic writes 11, sibling retries 0, checkpoints 1, log fsyncs 14070)
+rep 4: loaded 200000 keys in 1.17 s (height 3, 1089 leaves)
+  read  1 threads:    6531085 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  2 threads:    4676483 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  4 threads:    4753888 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  read  8 threads:    5795794 ops/s  (pessimistic writes 0, sibling retries 0, checkpoints 0, log fsyncs 0)
+  mixed 1 threads:    3793200 ops/s  (pessimistic writes 198, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 2 threads:    2041400 ops/s  (pessimistic writes 102, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 4 threads:    3692234 ops/s  (pessimistic writes 83, sibling retries 0, checkpoints 5, log fsyncs 5)
+  mixed 8 threads:    2106537 ops/s  (pessimistic writes 69, sibling retries 0, checkpoints 5, log fsyncs 5)
+  write 1 threads:      37986 ops/s  (pessimistic writes 188, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 2 threads:      81932 ops/s  (pessimistic writes 237, sibling retries 0, checkpoints 16, log fsyncs 16)
+  write 4 threads:      91155 ops/s  (pessimistic writes 205, sibling retries 0, checkpoints 15, log fsyncs 15)
+  write 8 threads:      93173 ops/s  (pessimistic writes 124, sibling retries 0, checkpoints 15, log fsyncs 15)
+  sync  1 threads:      29889 ops/s  (pessimistic writes 12, sibling retries 0, checkpoints 1, log fsyncs 32476)
+  sync  2 threads:      14208 ops/s  (pessimistic writes 8, sibling retries 0, checkpoints 1, log fsyncs 24128)
+  sync  4 threads:      53649 ops/s  (pessimistic writes 20, sibling retries 0, checkpoints 2, log fsyncs 17324)
+  sync  8 threads:      68250 ops/s  (pessimistic writes 8, sibling retries 0, checkpoints 1, log fsyncs 12118)
+
+load average at end: 7.13 8.94 7.57, wall time 151 s, peak RSS 243 MiB
+
+| workload | threads | median ops/s | min | max | vs 1 thread |
+|---|---:|---:|---:|---:|---:|
+| read | 1 | 6415952 | 4948103 | 7107943 | 1.00x |
+| read | 2 | 4588940 | 3585868 | 5255930 | 0.72x |
+| read | 4 | 5181639 | 4753888 | 7403092 | 0.81x |
+| read | 8 | 5201403 | 4209319 | 5795794 | 0.81x |
+| mixed | 1 | 2945143 | 1496039 | 4044217 | 1.00x |
+| mixed | 2 | 3914550 | 1302017 | 5164198 | 1.33x |
+| mixed | 4 | 3692234 | 2688247 | 6374622 | 1.25x |
+| mixed | 8 | 3181124 | 2106537 | 4344717 | 1.08x |
+| write | 1 | 90895 | 37986 | 434604 | 1.00x |
+| write | 2 | 86574 | 81932 | 195830 | 0.95x |
+| write | 4 | 91155 | 82418 | 141854 | 1.00x |
+| write | 8 | 93173 | 69272 | 150105 | 1.03x |
+| sync | 1 | 26500 | 11937 | 29889 | 1.00x |
+| sync | 2 | 30442 | 14208 | 41877 | 1.15x |
+| sync | 4 | 42227 | 25458 | 53649 | 1.59x |
+| sync | 8 | 29760 | 16319 | 68250 | 1.12x |

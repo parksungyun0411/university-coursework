@@ -1,10 +1,9 @@
 // Locks built on one atomic word.
 //
 // Every operation passes through the anchor and root pages, so the locks on their frames and
-// buffer-pool shards are taken by every thread. With std::mutex (and libc++'s std::shared_mutex,
-// which is a mutex plus two condition variables) contended waits on macOS go to the kernel, and
-// profiling showed most of the time spent there. These locks stay in user space: waiters spin
-// briefly, then yield, then sleep.
+// buffer-pool shards are taken by every thread. Contended waits on std::mutex (and on libc++'s
+// std::shared_mutex, which is a mutex plus two condition variables) go to the kernel on macOS.
+// These locks stay in user space: waiters spin briefly, then yield, then sleep.
 #pragma once
 
 #include <atomic>

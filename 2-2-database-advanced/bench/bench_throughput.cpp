@@ -24,10 +24,10 @@
 #include <vector>
 
 #include <sys/resource.h>
-#include <sys/sysctl.h>
 #include <unistd.h>
 
 #include "db.hpp"
+#include "run_info.hpp"
 
 using namespace kvdb;
 
@@ -42,21 +42,6 @@ struct Config {
   uint64_t write_ops = 400000;
   uint64_t sync_ops = 40000;
 };
-
-std::string sysctl_string(const char* name) {
-  char buf[256] = {};
-  size_t len = sizeof(buf);
-  if (sysctlbyname(name, buf, &len, nullptr, 0) != 0) return "?";
-  return buf;
-}
-
-long long sysctl_int(const char* name) {
-  long long v = 0;
-  size_t len = sizeof(v);
-  if (sysctlbyname(name, &v, &len, nullptr, 0) != 0) return -1;
-  if (len == sizeof(int)) return *reinterpret_cast<int*>(&v);
-  return v;
-}
 
 std::vector<int> parse_list(const char* s) {
   std::vector<int> out;
@@ -83,8 +68,14 @@ const char* name_of(Workload w) {
   }
 }
 
-// Runs total_ops operations split over n threads; returns operations per second.
-double run(Db& db, Workload w, int n, uint64_t total_ops, uint64_t keys, uint64_t seed) {
+struct RunResult {
+  double ops_s;
+  uint64_t changes;  // puts and erases that changed the tree; an erase of a missing key logs nothing
+};
+
+// Runs total_ops operations split over n threads.
+RunResult run(Db& db, Workload w, int n, uint64_t total_ops, uint64_t keys, uint64_t seed) {
+  std::atomic<uint64_t> changes{0};
   std::atomic<int> ready{0};
   std::atomic<bool> go{false};
   std::vector<std::thread> ts;
@@ -93,6 +84,7 @@ double run(Db& db, Workload w, int n, uint64_t total_ops, uint64_t keys, uint64_
     ts.emplace_back([&, t]() {
       std::mt19937_64 rng(seed * 1000 + static_cast<uint64_t>(t));
       uint64_t sink = 0;
+      uint64_t changed = 0;
       ready.fetch_add(1);
       while (!go.load(std::memory_order_acquire)) {
       }
@@ -109,11 +101,13 @@ double run(Db& db, Workload w, int n, uint64_t total_ops, uint64_t keys, uint64_
           uint64_t v;
           sink += db.get(k, &v);
         } else if ((w == Workload::kMixed && pick < 95) || (w != Workload::kMixed && pick < 50)) {
-          db.put(k, i);
+          db.put(k, r);  // a new random value, so every put is a change
+          ++changed;
         } else {
-          sink += db.erase(k);
+          changed += db.erase(k);
         }
       }
+      changes.fetch_add(changed);
       if (sink == 0xFFFFFFFFFFFFFFFFull) std::printf("!");  // keep the reads from being optimised out
     });
   }
@@ -123,7 +117,7 @@ double run(Db& db, Workload w, int n, uint64_t total_ops, uint64_t keys, uint64_
   go.store(true, std::memory_order_release);
   for (auto& th : ts) th.join();
   double secs = std::chrono::duration<double>(std::chrono::steady_clock::now() - start).count();
-  return static_cast<double>(per_thread * static_cast<uint64_t>(n)) / secs;
+  return {static_cast<double>(per_thread * static_cast<uint64_t>(n)) / secs, changes.load()};
 }
 
 double median(std::vector<double> v) {
@@ -153,13 +147,7 @@ int main(int argc, char** argv) {
     }
   }
 
-  double load[3];
-  getloadavg(load, 3);
-  std::printf("machine: %s, %lld cores (%lld performance + %lld efficiency), %lld GiB, macOS %s\n",
-              sysctl_string("machdep.cpu.brand_string").c_str(), sysctl_int("hw.ncpu"),
-              sysctl_int("hw.perflevel0.physicalcpu"), sysctl_int("hw.perflevel1.physicalcpu"),
-              sysctl_int("hw.memsize") >> 30, sysctl_string("kern.osproductversion").c_str());
-  std::printf("load average at start: %.2f %.2f %.2f\n", load[0], load[1], load[2]);
+  print_run_info(argc, argv);
   std::printf("keys %llu, reps %d, ops per run: read %llu, mixed %llu, write %llu, sync %llu\n",
               static_cast<unsigned long long>(cfg.keys), cfg.reps,
               static_cast<unsigned long long>(cfg.read_ops), static_cast<unsigned long long>(cfg.mixed_ops),
@@ -206,16 +194,20 @@ int main(int argc, char** argv) {
         for (size_t j = 0; j < cfg.threads.size(); ++j) {
           int n = cfg.threads[(j + static_cast<size_t>(rep)) % cfg.threads.size()];
           DbStats before = db->stats();
-          double ops_s = run(*db, w, n, ops, cfg.keys, static_cast<uint64_t>(rep * 100 + n));
+          // The seed depends on the workload too: replaying the keys of an earlier run would erase
+          // keys that are already gone, more often for some thread counts than for others.
+          const uint64_t seed = static_cast<uint64_t>(static_cast<int>(w) * 10000 + rep * 100 + n);
+          RunResult r = run(*db, w, n, ops, cfg.keys, seed);
           DbStats after = db->stats();
-          results[{static_cast<int>(w), n}].push_back(ops_s);
+          results[{static_cast<int>(w), n}].push_back(r.ops_s);
           std::printf("  %-5s %d threads: %10.0f ops/s  (pessimistic writes %llu, sibling retries %llu,"
-                      " checkpoints %llu, log fsyncs %llu)\n",
-                      name_of(w), n, ops_s,
+                      " checkpoints %llu, log fsyncs %llu, changes %llu)\n",
+                      name_of(w), n, r.ops_s,
                       static_cast<unsigned long long>(after.tree.pessimistic_writes - before.tree.pessimistic_writes),
                       static_cast<unsigned long long>(after.tree.sibling_retries - before.tree.sibling_retries),
                       static_cast<unsigned long long>(after.checkpoints - before.checkpoints),
-                      static_cast<unsigned long long>(after.log_syncs - before.log_syncs));
+                      static_cast<unsigned long long>(after.log_syncs - before.log_syncs),
+                      static_cast<unsigned long long>(r.changes));
           std::fflush(stdout);
         }
       }
@@ -225,6 +217,7 @@ int main(int argc, char** argv) {
   }
 
   double total_s = std::chrono::duration<double>(std::chrono::steady_clock::now() - bench_start).count();
+  double load[3];
   getloadavg(load, 3);
   struct rusage ru;
   getrusage(RUSAGE_SELF, &ru);
