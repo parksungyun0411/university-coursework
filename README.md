@@ -17,7 +17,8 @@
 | 2-1 | [`2-1-data-structures`](./2-1-data-structures) | 자료구조 및 알고리즘 | Linked List, Stack, Queue 직접 구현 | C |
 | 2-1 | [`2-1-system-programming`](./2-1-system-programming) | 시스템 프로그래밍 | fork/pipe 프로세스 통신, 파일 I/O | C |
 | 2-2 | [`2-2-algorithms`](./2-2-algorithms) | 알고리즘 | Prim, Dijkstra, Cut Vertex | Java, C++ |
-| 2-2 | [`2-2-database`](./2-2-database) | 데이터베이스 | B+Tree, Slotted Page (DBMS 내부 구조) | C++ |
+| 2-2 | [`2-2-database`](./2-2-database) | 데이터베이스 | B+Tree, Slotted Page 과제의 강의 뼈대 코드 | C++ |
+| - | [`2-2-database-advanced`](./2-2-database-advanced) | (과제 아님, 2026년 개인 구현) | B+Tree 저장 엔진: 삭제·범위 검색, 버퍼 풀, WAL 복구, 동시성 | C++ |
 | 3-1 | [`3-1-statistical-computing`](./3-1-statistical-computing) | 통계전산처리 | Python 통계 기법 구현 (확률분포·검정·회귀) | Python, Jupyter |
 | 4-1 | [`4-1-regression-analysis`](./4-1-regression-analysis) | 회귀분석 텀 프로젝트 | 축구 팀 시즌 기록으로 승점을 예측하는 다중회귀 | R |
 | 4-2 | [`4-2-nonparametric-statistics`](./4-2-nonparametric-statistics) | 비모수통계학 | 부트스트랩, Kruskal-Wallis 검정, loess·커널 회귀, 의사결정나무 | R |
@@ -34,7 +35,7 @@
 - **2-1 자료구조**: Linked List, Stack, Queue를 C로 직접 구현
 - **2-1 시스템 프로그래밍**: 리눅스 환경, pipe / fork / file I/O
 - **2-2 알고리즘**: Prim, Dijkstra, Cut Vertex 알고리즘을 Java/C++로 구현
-- **2-2 데이터베이스**: B+Tree, Slotted Page Structure를 C++로 구현 (DBMS 내부 구조)
+- **2-2 데이터베이스**: Slotted Page Structure와 B+Tree(DBMS 내부 구조) 과제. 제출한 구현본은 남아 있지 않고 강의 뼈대만 있음. 2026년에 따로 만든 저장 엔진은 [`2-2-database-advanced`](./2-2-database-advanced)에 있음
 
 ### 3학년 (2024)
 - **3-1 통계전산처리**: Python으로 통계 기법 구현 (Jupyter Notebook + py 과제)
@@ -54,7 +55,7 @@
 
 학부 과정 학습 기록 보관 + 포트폴리오 목적. 일부 한국어 변수명/주석/파일명을 포함.
 
-코드는 대부분 학생 때 작성한 그대로다. 다만 졸업 뒤인 2026-05-24에 저장소를 올리면서 아래 파일을 고쳤다(커밋 `84ceed8`, `85d8a79`). 고치기 전 상태는 첫 커밋 `60e3fc5`에서 볼 수 있다.
+`2-2-database-advanced`는 2026-11~12에 새로 만든 것으로 과제가 아니다. 나머지 코드는 대부분 학생 때 작성한 그대로다. 다만 졸업 뒤인 2026-05-24에 저장소를 올리면서 아래 파일을 고쳤다(커밋 `84ceed8`, `85d8a79`). 고치기 전 상태는 첫 커밋 `60e3fc5`에서 볼 수 있다.
 
 - `1-2-java-programming/quiz_ProgrammingLang.java`: 시험 때 끝내지 못한 답안은 문법 오류가 많아 컴파일되지 않았다. 의도를 추정해 파일 전체를 새로 작성했으므로, 지금 파일은 학생 때 쓴 코드가 아니다(2026-10-28에 파일 첫머리에도 같은 내용을 적었다).
 - `1-2-java-programming/final_exam.java`: 클래스 선언만 있는 미완성 파일. 파일 이름을 `final.java`에서 바꾸고, 인코딩을 EUC-KR에서 UTF-8로 바꾸고, import 문에 빠진 세미콜론을 붙이고, 클래스 이름에서 한글을 빼고, 설명 주석을 붙였다.
