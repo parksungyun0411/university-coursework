@@ -2,10 +2,12 @@
 
 건국대학교 스마트ICT융합공학과(주전공)·응용통계학과(복수전공) 학부 과정 (2020~2025) 동안 작성한 과제/실습 코드 모음.
 
+과제가 아닌 것은 하나다. [`2-2-database-advanced`](./2-2-database-advanced)는 2026년에 개인적으로 만든 B+Tree 저장 엔진(C++17)으로, WAL 장애 복구와 여러 스레드의 동시 접근을 지원한다.
+
 규모가 큰 졸업 프로젝트 및 팀 프로젝트는 별도 저장소로 분리되어 있다:
 
-- 🎓 [`jeju-emotion-analysis`](https://github.com/parksungyun0411/jeju-emotion-analysis) — 졸업 프로젝트 (제주어 다중감정분류)
-- 🎮 [`liar-game`](https://github.com/parksungyun0411/liar-game) — 네트워크 프로그래밍 팀 프로젝트 (라이어 게임)
+- [`jeju-emotion-analysis`](https://github.com/parksungyun0411/jeju-emotion-analysis): 졸업 프로젝트 (제주어 다중감정분류)
+- [`liar-game`](https://github.com/parksungyun0411/liar-game): 네트워크 프로그래밍 팀 프로젝트 (라이어 게임)
 
 ## 디렉토리 구조
 
@@ -53,7 +55,7 @@
 
 ## 메모
 
-학부 과정 학습 기록 보관 + 포트폴리오 목적. 일부 한국어 변수명/주석/파일명을 포함.
+학부 과정 학습 기록을 보관하는 저장소다. 일부 한국어 변수명/주석/파일명을 포함.
 
 `2-2-database-advanced`는 2026-11~12에 새로 만든 것으로 과제가 아니다. 나머지 코드는 대부분 학생 때 작성한 그대로다. 다만 졸업 뒤인 2026-05-24에 저장소를 올리면서 아래 파일을 고쳤다(커밋 `1c57b5a`, `7af0e32`). 고치기 전 상태는 첫 커밋 `42570c0`에서 볼 수 있다.
 
