@@ -25,6 +25,8 @@ DEFECTS = [
      "if (wal_ != nullptr && h->lsn != 0) wal_->sync_until(h->lsn);", ""),
     ("recovery does not finish committed batches", "db.cpp",
      "if (kv.second.done[i]) continue;", "continue;"),
+    ("recovery trusts log records that were never synced", "wal.cpp",
+     "  file_->sync();\n  buf_.clear();", "  if (size > pos) file_->sync();\n  buf_.clear();"),
     ("a checkpoint drops the log before the pages are synced", "buffer_pool.cpp",
      "  file_.sync();\n", ""),
     ("writes go on after a failed checkpoint", "db.cpp",

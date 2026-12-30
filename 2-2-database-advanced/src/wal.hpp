@@ -36,7 +36,7 @@ class Wal {
 
   // Reads the intact records from the start of the log. Reading stops at the first damaged or
   // missing record; the bytes after it are zeroed so later appends never sit in front of stale
-  // data, and new records continue from there.
+  // data, and new records continue from there. The records returned are durable.
   std::vector<LogRecord> read_intact_records();
 
   // Appends a record whose body is body_len bytes; fill writes the body in place.

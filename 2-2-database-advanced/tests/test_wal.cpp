@@ -360,6 +360,39 @@ void test_crash_after_batch_commit() {
   CHECK(tally.finished_steps > 0);  // recovery really had to finish batches
 }
 
+// The process is killed while it syncs the log, and the power goes out while the next one recovers.
+// The killed process left log records that can be read but are not durable. Recovery replays them,
+// so it has to sync them before it writes a page that depends on them.
+void test_power_cut_while_reopening_after_kill() {
+  const size_t steps = 250;
+  Tally tally;
+  const size_t runs = scaled(400);
+  for (size_t r = 0; r < runs; ++r) {
+    const uint64_t seed = 5000 + r;
+    uint64_t total;
+    {
+      MemEnv dry;
+      run_workload(dry, seed, steps);
+      total = dry.matching_calls("sync t.wal");
+    }
+    MemEnv env;
+    env.crash_at(1 + (seed * 2654435761u) % total, "sync t.wal");
+    Outcome out = run_workload(env, seed, steps);
+    CHECK(env.crashed());
+    {
+      auto dry = env.process_kill_image(seed);
+      auto db = Db::open(*dry, "t", crash_options());
+      total = dry->mutating_calls();
+    }
+    auto killed = env.process_kill_image(seed);
+    killed->crash_at(1 + (seed * 0x9E3779B97F4A7C15ull >> 32) % total);
+    Db::open(*killed, "t", crash_options());
+    CHECK(killed->crashed());
+    restart_and_verify(*killed, out, seed, &tally);
+  }
+  tally.print("power cut while reopening after a kill");
+}
+
 // Without sync on commit, a crash may lose recent operations, but what survives is always the
 // result of the first k operations for some k, with batches whole.
 void test_no_sync_keeps_a_prefix() {
@@ -620,6 +653,7 @@ int main() {
                               {"crash_during_page_write", test_crash_during_page_write},
                               {"crash_during_log_io", test_crash_during_log_io},
                               {"crash_after_batch_commit", test_crash_after_batch_commit},
+                              {"power_cut_while_reopening_after_kill", test_power_cut_while_reopening_after_kill},
                               {"no_sync_keeps_a_prefix", test_no_sync_keeps_a_prefix},
                               {"unchanged_write_reports_what_it_saw", test_unchanged_write_reports_what_it_saw},
                               {"log_error_stops_writes", test_log_error_stops_writes},

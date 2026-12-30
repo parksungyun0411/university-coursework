@@ -102,8 +102,9 @@ std::vector<LogRecord> Wal::read_intact_records() {
   if (size > pos) {
     std::vector<unsigned char> zeros(size - pos, 0);
     file_->write_at(pos, zeros.data(), zeros.size());
-    file_->sync();
   }
+  // A process killed before its fsync leaves records that can be read but are not durable yet.
+  file_->sync();
   buf_.clear();
   buf_start_ = next_ = written_ = expect;
   bytes_.store(next_ - base_, std::memory_order_relaxed);

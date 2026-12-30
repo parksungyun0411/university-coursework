@@ -14,6 +14,9 @@
 // power_loss_image() then builds what a restart would find: the durable bytes, each later write
 // either kept or lost at random, and the write that was in progress at the crash cut off at a
 // random length (a torn write).
+//
+// process_kill_image() builds what a restart finds when only the process died at that point: every
+// write it had issued is still there to read, but the unsynced ones can yet be lost to a power cut.
 #pragma once
 
 #include <algorithm>
@@ -129,6 +132,27 @@ class MemEnv : public kvdb::Env {
       }
       copy->live = bytes;
       copy->durable = bytes;
+      out->live_[kv.first] = copy;
+    }
+    return out;
+  }
+
+  // What a restart finds when the process was killed at the crash and the machine kept running.
+  std::unique_ptr<MemEnv> process_kill_image(uint64_t seed) const {
+    std::lock_guard<std::mutex> lk(mu_);
+    std::mt19937_64 rng(seed);
+    auto out = std::make_unique<MemEnv>();
+    const auto& names = crashed_ ? at_crash_ : live_;
+    for (const auto& kv : names) {
+      auto copy = std::make_shared<Node>();
+      copy->live = copy->durable = kv.second->durable;
+      copy->pending = kv.second->pending;
+      for (Write& w : copy->pending) {
+        if (w.torn) w.bytes.resize(static_cast<size_t>(rng() % (w.bytes.size() + 1)));
+        w.torn = false;
+        if (copy->live.size() < w.off + w.bytes.size()) copy->live.resize(w.off + w.bytes.size(), 0);
+        std::copy(w.bytes.begin(), w.bytes.end(), copy->live.begin() + static_cast<std::ptrdiff_t>(w.off));
+      }
       out->live_[kv.first] = copy;
     }
     return out;

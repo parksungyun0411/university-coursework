@@ -1,21 +1,23 @@
 command: python3 tests/mutation_check.py
-date: 2026-12-29 16:05:12 +0900
+date: 2026-12-30 13:54:33 +0900
 caught  put returns without waiting for fsync
-          test_wal: test_wal.cpp:277: CHECK failed: got == out.committed || got == out.if_applied: seed 1004: partial operation after crash (put)
+          test_wal: test_wal.cpp:277: CHECK failed: got == out.committed || got == out.if_applied: seed 1006: partial operation after crash (batch)
 caught  a page is written before its log record
           test_buffer_pool: test_buffer_pool.cpp:172: CHECK failed: wal.durable_lsn() >= end
 caught  recovery does not finish committed batches
-          test_wal: test_wal.cpp:277: CHECK failed: got == out.committed || got == out.if_applied: seed 1002: partial operation after crash (put)
+          test_wal: test_wal.cpp:281: CHECK failed: got == out.committed: seed 1000: committed state lost (batch applying after commit, crash at write t.db)
+caught  recovery trusts log records that were never synced
+          test_wal: libc++abi: terminating due to uncaught exception of type kvdb::DbError: tree check: key at or above the separator on the right (page 52)
 caught  a checkpoint drops the log before the pages are synced
           test_wal: libc++abi: terminating due to uncaught exception of type kvdb::DbError: tree check: page id in header does not match (page 34)
 caught  writes go on after a failed checkpoint
-          test_wal: test_wal.cpp:508: CHECK failed: error_runs("log write", "write t.wal", runs, 6000) == runs
+          test_wal: test_wal.cpp:541: CHECK failed: error_runs("log write", "write t.wal", runs, 6000) == runs
 caught  writes go on after a batch stopped part way
-          test_wal: test_wal.cpp:500: CHECK failed: got == model || got == next: seed 10000: wrong contents after an error in data page write
+          test_wal: test_wal.cpp:533: CHECK failed: got == model || got == next: seed 10000: wrong contents after an error in data page write
 caught  a reader lets go of the parent before latching the child
-          test_concurrency: test_concurrency.cpp:97: CHECK failed: db->get(k, &v) == (it != m.end())
+          test_concurrency: libc++abi: terminating due to uncaught exception of type kvdb::DbError: descent reached a page that is not a leaf
 caught  a delete waits for the left sibling's latch
           test_concurrency: no progress after 45 s (deadlock)
 caught  a leaf merge does not fix the leaf chain
           test_tree: test_tree.cpp:43: CHECK failed: db.scan(lo, hi, limit) == want
-9 of 9 defects caught
+10 of 10 defects caught
