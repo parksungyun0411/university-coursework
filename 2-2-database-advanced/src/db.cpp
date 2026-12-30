@@ -46,12 +46,14 @@ std::unique_ptr<Db> Db::open(Env& env, const std::string& path, const Options& o
 void Db::recover() {
   const std::string db_path = path_ + ".db";
   const std::string wal_path = path_ + ".wal";
+  const bool had_data = env_.exists(db_path);
   data_ = env_.open(db_path);
   if (data_->size() > 0 && !env_.exists(wal_path)) {
     throw DbError("data file exists but its log is missing: " + wal_path);
   }
   wal_ = std::make_unique<Wal>(env_, wal_path);
   if (data_->size() == 0 && wal_->was_reset()) {
+    if (!had_data) env_.remove(db_path);  // the empty file that open() just made
     throw DbError("log exists but its data file is missing or empty: " + db_path);
   }
   pool_ = std::make_unique<BufferPool>(*data_, opt_.pool_frames, opt_.pool_shards, opt_.pin_wait_ms);

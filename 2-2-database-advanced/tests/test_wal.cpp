@@ -707,6 +707,7 @@ void test_missing_data_file_is_an_error() {
       }
       CHECK_MSG(threw, "opened without its data file (%s)", closed ? "closed" : "killed");
       CHECK(disk->contents("t.wal") == log);
+      CHECK(!disk->exists("t.db"));  // a refused open leaves no empty file behind
     }
     disk->open("t.db")->write_at(0, data.data(), data.size());  // nothing is lost once the file is back
     CHECK((dump(*Db::open(*disk, "t", crash_options())) == Model{{1, 10}}));

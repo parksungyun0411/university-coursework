@@ -1,5 +1,5 @@
 command: python3 tests/mutation_check.py
-date: 2026-12-30 15:12:13 +0900
+date: 2026-12-30 16:14:03 +0900
 caught  put returns without waiting for fsync
           test_wal: test_wal.cpp:277: CHECK failed: got == out.committed || got == out.if_applied: seed 1015: partial operation after crash (erase)
 caught  a page is written before its log record
@@ -17,7 +17,7 @@ caught  writes go on after a failed checkpoint
 caught  writes go on after a batch stopped part way
           test_wal: test_wal.cpp:579: CHECK failed: got == model || got == next: seed 10000: wrong contents after an error in data page write
 caught  a reader lets go of the parent before latching the child
-          test_concurrency: test_concurrency.cpp:97: CHECK failed: db->get(k, &v) == (it != m.end())
+          test_concurrency: libc++abi: terminating due to uncaught exception of type kvdb::DbError: descent reached a page that is not a leaf
 caught  a delete waits for the left sibling's latch
           test_concurrency: no progress after 45 s (deadlock)
 caught  a leaf merge does not fix the leaf chain

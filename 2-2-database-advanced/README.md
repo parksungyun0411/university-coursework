@@ -67,7 +67,7 @@ make mutants     # 일부러 넣은 결함을 테스트가 잡는지 확인
 
 개발과 측정은 macOS(Apple clang 21, arm64)에서 했다. `make bench`와 `make bench-read`는 macOS의 `sysctlbyname`으로 기기 정보를 읽으므로 Linux에서는 빌드되지 않는다.
 
-Linux에서는 `make test`만 확인했다. 커밋 `e787d85`의 테스트 33개가 GitHub Actions(Ubuntu 26.04, clang 21, x86-64)에서 모두 통과했다. Ubuntu 24.04 컨테이너(clang 18, arm64)에서는 그보다 앞선 `8cd94d9`의 31개까지 확인했다. 그 뒤 커밋의 결과는 [GitHub Actions 기록](https://github.com/parksungyun0411/university-coursework/actions)에 있다.
+Linux에서는 `make test`만 확인했다. 커밋 `dadd564`의 테스트 34개가 GitHub Actions(Ubuntu 26.04, clang 21, x86-64)에서 모두 통과했다. Ubuntu 24.04 컨테이너(clang 18, arm64)에서는 그보다 앞선 `8cd94d9`의 31개까지 확인했다. 그 뒤 커밋의 결과는 [GitHub Actions 기록](https://github.com/parksungyun0411/university-coursework/actions)에 있다.
 
 ## 테스트
 
