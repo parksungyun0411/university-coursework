@@ -66,7 +66,7 @@ make mutants     # 일부러 넣은 결함을 테스트가 잡는지 확인
 
 개발과 측정은 macOS(Apple clang 21, arm64)에서 했다. `make bench`와 `make bench-read`는 macOS의 `sysctlbyname`으로 기기 정보를 읽으므로 Linux에서는 빌드되지 않는다.
 
-Linux에서는 `make test`만 확인했다. Ubuntu 24.04 컨테이너(clang 18, arm64)에서 31개가 모두 통과했다. GitHub Actions(ubuntu-latest, x86-64)에서도 `make test`를 돌리게 설정했지만, 러너에서 통과하는지는 아직 확인하지 못했다.
+Linux에서는 `make test`만 확인했다. Ubuntu 24.04 컨테이너(clang 18, arm64)에서 31개가 모두 통과했다. GitHub Actions(Ubuntu 26.04, clang 21, x86-64)에서도 커밋 `8cd94d9` 기준으로 31개가 모두 통과한 것을 확인했다.
 
 ## 테스트
 
