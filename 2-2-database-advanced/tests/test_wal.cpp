@@ -687,6 +687,32 @@ void test_missing_log_is_an_error() {
   CHECK(threw);
 }
 
+// The opposite loss. A log that has been through a checkpoint no longer holds the whole history, so
+// the database must not open as if it were new, whether or not the log still has records in it.
+void test_missing_data_file_is_an_error() {
+  for (const bool closed : {true, false}) {
+    MemEnv running;
+    auto db = Db::open(running, "t", crash_options());
+    db->put(1, 10);
+    if (closed) db.reset();
+    auto disk = running.process_kill_image(1);
+    const std::vector<unsigned char> data = disk->contents("t.db"), log = disk->contents("t.wal");
+    disk->remove("t.db");
+    for (int attempt = 0; attempt < 2; ++attempt) {
+      bool threw = false;
+      try {
+        Db::open(*disk, "t", crash_options());
+      } catch (const DbError&) {
+        threw = true;
+      }
+      CHECK_MSG(threw, "opened without its data file (%s)", closed ? "closed" : "killed");
+      CHECK(disk->contents("t.wal") == log);
+    }
+    disk->open("t.db")->write_at(0, data.data(), data.size());  // nothing is lost once the file is back
+    CHECK((dump(*Db::open(*disk, "t", crash_options())) == Model{{1, 10}}));
+  }
+}
+
 }  // namespace
 
 int main() {
@@ -707,5 +733,6 @@ int main() {
                               {"data_file_error_loses_nothing", test_data_file_error_loses_nothing},
                               {"killed_process_restarts", test_killed_process_restarts},
                               {"missing_log_is_an_error", test_missing_log_is_an_error},
+                              {"missing_data_file_is_an_error", test_missing_data_file_is_an_error},
                           });
 }

@@ -56,6 +56,8 @@ class Wal {
   // Replaces the log with an empty one that continues at end_lsn(). The caller must have made
   // the log durable and written every page it describes to the data file.
   void reset();
+  // True once a checkpoint has replaced the first log: what came before is only in the data file.
+  bool was_reset() const { return base_ != kFirstLsn; }
 
   Lsn end_lsn() const;
   Lsn durable_lsn() const { return durable_.load(std::memory_order_acquire); }
@@ -66,6 +68,7 @@ class Wal {
   static constexpr size_t kRecordHeaderSize = 24;
 
  private:
+  static constexpr Lsn kFirstLsn = 8;  // LSN 0 means "never logged" in page headers
   void create_fresh(Lsn base);
   void write_buffered();  // caller holds io_mu_
   uint64_t file_offset(Lsn lsn) const { return kHeaderSize + (lsn - base_); }

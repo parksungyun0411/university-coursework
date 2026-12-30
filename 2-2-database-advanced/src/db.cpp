@@ -51,6 +51,9 @@ void Db::recover() {
     throw DbError("data file exists but its log is missing: " + wal_path);
   }
   wal_ = std::make_unique<Wal>(env_, wal_path);
+  if (data_->size() == 0 && wal_->was_reset()) {
+    throw DbError("log exists but its data file is missing or empty: " + db_path);
+  }
   pool_ = std::make_unique<BufferPool>(*data_, opt_.pool_frames, opt_.pool_shards, opt_.pin_wait_ms);
   pool_->attach_wal(wal_.get());
   tree_ = std::make_unique<BPlusTree>(*pool_, *wal_);

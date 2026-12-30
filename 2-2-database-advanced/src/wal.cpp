@@ -9,7 +9,6 @@ namespace {
 
 constexpr uint32_t kLogMagic = 0x4B56574Cu;
 constexpr uint32_t kLogVersion = 1;
-constexpr Lsn kFirstLsn = 8;  // LSN 0 means "never logged" in page headers
 
 struct RecordHeader {
   uint32_t crc;
