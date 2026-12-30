@@ -2,7 +2,7 @@
 
 디스크에 저장되고, 여러 스레드가 함께 쓰고, 도중에 꺼져도 복구되는 B+Tree 키-값 저장 엔진이다. C++17 표준 라이브러리와 POSIX 파일 함수만 쓴다.
 
-학부 과제 제출물이 아니다. [`../2-2-database`](../2-2-database)에 남은 강의 뼈대는 삽입과 검색까지만 다루고 함수가 비어 있어서, 뼈대와 별개로 2026-11~12에 새로 설계해 만들었다. 뼈대 코드는 가져오지 않았다.
+학부 과제 제출물이 아니다. 2023년 데이터베이스 과제와 별개로 2026-11~12에 새로 설계해 만들었고, 강의에서 받은 뼈대 코드는 가져오지 않았다.
 
 ## 구현한 것
 
@@ -64,7 +64,9 @@ make bench-read  # 한 데이터베이스를 함께 읽을 때와 따로 읽을 
 make mutants     # 일부러 넣은 결함을 테스트가 잡는지 확인
 ```
 
-macOS(Apple clang 21, arm64)에서만 빌드하고 확인했다. `make bench`는 macOS의 `sysctlbyname`으로 기기 정보를 읽는다.
+개발과 측정은 macOS(Apple clang 21, arm64)에서 했다. `make bench`와 `make bench-read`는 macOS의 `sysctlbyname`으로 기기 정보를 읽으므로 Linux에서는 빌드되지 않는다.
+
+Linux에서는 `make test`만 확인했다. Ubuntu 24.04 컨테이너(clang 18, arm64)에서 31개가 모두 통과했다. GitHub Actions(ubuntu-latest, x86-64)에서도 `make test`를 돌리게 설정했지만, 러너에서 통과하는지는 아직 확인하지 못했다.
 
 ## 테스트
 

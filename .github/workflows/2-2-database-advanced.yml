@@ -1,0 +1,26 @@
+name: 2-2-database-advanced
+
+on:
+  push:
+    paths:
+      - '2-2-database-advanced/**'
+      - '.github/workflows/2-2-database-advanced.yml'
+  pull_request:
+    paths:
+      - '2-2-database-advanced/**'
+      - '.github/workflows/2-2-database-advanced.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 2-2-database-advanced
+    steps:
+      - uses: actions/checkout@v5
+      - run: clang++ --version
+      - run: make test
