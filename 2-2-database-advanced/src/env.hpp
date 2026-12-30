@@ -29,6 +29,8 @@ class Env {
   // Atomically replaces `to` with `from` and makes the new name durable.
   virtual void rename(const std::string& from, const std::string& to) = 0;
   virtual void remove(const std::string& path) = 0;
+  // Makes the names in path's directory durable.
+  virtual void sync_dir(const std::string& path) = 0;
 };
 
 // Real files through pread/pwrite/fsync.

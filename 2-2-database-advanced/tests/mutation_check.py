@@ -27,6 +27,7 @@ DEFECTS = [
      "if (kv.second.done[i]) continue;", "continue;"),
     ("recovery trusts log records that were never synced", "wal.cpp",
      "  file_->sync();\n  buf_.clear();", "  if (size > pos) file_->sync();\n  buf_.clear();"),
+    ("opening trusts a log name that was never synced", "wal.cpp", "  env_.sync_dir(path_);\n", ""),
     ("a checkpoint drops the log before the pages are synced", "buffer_pool.cpp",
      "  file_.sync();\n", ""),
     ("writes go on after a failed checkpoint", "db.cpp",

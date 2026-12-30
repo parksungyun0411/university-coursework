@@ -4,7 +4,7 @@
 # make bench  throughput measurement, 1/2/4/8 threads (writes tens of GB of log in total;
 #             BENCH_ARGS="--dir PATH ..." picks another disk)
 # make bench-read  threads reading one database against one database per thread
-# make mutants  put ten defects into the engine, one at a time, and expect the tests to notice
+# make mutants  put eleven defects into the engine, one at a time, and expect the tests to notice
 # make check  test + asan + tsan
 
 CXX := clang++

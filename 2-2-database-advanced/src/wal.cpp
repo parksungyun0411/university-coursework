@@ -34,6 +34,9 @@ Wal::Wal(Env& env, std::string path) : env_(env), path_(std::move(path)) {
     create_fresh(kFirstLsn);
     return;
   }
+  // A process killed between the rename and the directory sync in create_fresh leaves a name that
+  // a power cut can still take away.
+  env_.sync_dir(path_);
   file_ = env_.open(path_);
   unsigned char h[kHeaderSize];
   if (file_->read_at(0, h, kHeaderSize) != kHeaderSize) throw DbError("log header missing: " + path_);

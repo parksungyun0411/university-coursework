@@ -84,7 +84,11 @@ class PosixEnv : public Env {
 
   void rename(const std::string& from, const std::string& to) override {
     if (::rename(from.c_str(), to.c_str()) != 0) fail("rename", from);
-    std::string dir = parent_dir(to);
+    sync_dir(to);
+  }
+
+  void sync_dir(const std::string& path) override {
+    std::string dir = parent_dir(path);
     int fd = ::open(dir.c_str(), O_RDONLY | O_CLOEXEC);
     if (fd < 0) fail("open dir", dir);
     int rc = ::fsync(fd);

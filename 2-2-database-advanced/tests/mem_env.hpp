@@ -1,19 +1,22 @@
 // In-memory file system for crash tests.
 //
-// Each file keeps the bytes that are durable (made so by sync) and the writes issued since.
-// crash_at(n, filter) picks the n-th mutating call (write, sync or rename) whose description
-// contains filter as the moment the power goes out. The engine keeps running after that point
-// and sees its own writes, but nothing it does afterwards reaches the "disk".
+// Each file keeps the bytes that are durable (made so by sync) and the writes issued since. The
+// directory works the same way: a created, renamed or removed name is durable only after a
+// directory sync (sync_dir, or the one that ends a rename).
+//
+// crash_at(n, filter) picks the n-th mutating call (write, sync, rename or directory sync) whose
+// description contains filter as the moment the power goes out. The engine keeps running after
+// that point and sees its own writes, but nothing it does afterwards reaches the "disk".
 //
 // crash_now() cuts the power between two file operations instead.
 //
 // fail_at(n, filter) makes the n-th matching call throw once, the way a disk error reaches the
 // engine: a write gets half way, a sync drops the writes it was meant to save (later syncs do
-// not bring them back), a rename takes effect but still reports an error.
+// not bring them back), a rename takes effect but its directory sync reports an error.
 //
 // power_loss_image() then builds what a restart would find: the durable bytes, each later write
 // either kept or lost at random, and the write that was in progress at the crash cut off at a
-// random length (a torn write).
+// random length (a torn write). Names that were not durable yet are kept or lost the same way.
 //
 // process_kill_image() builds what a restart finds when only the process died at that point: every
 // write it had issued is still there to read, but the unsynced ones can yet be lost to a power cut.
@@ -36,7 +39,10 @@ class MemEnv : public kvdb::Env {
   std::unique_ptr<kvdb::File> open(const std::string& path) override {
     std::lock_guard<std::mutex> lk(mu_);
     auto& node = live_[path];
-    if (!node) node = std::make_shared<Node>();
+    if (!node) {
+      node = std::make_shared<Node>();
+      change_names(NameChange{"", path, node});
+    }
     return std::make_unique<MemFile>(this, node, path);
   }
 
@@ -53,12 +59,19 @@ class MemEnv : public kvdb::Env {
     auto node = it->second;
     live_.erase(it);
     live_[to] = node;
+    change_names(NameChange{from, to, node});
     if (take_fault()) throw kvdb::DbError("injected rename error: " + to);
+    sync_names();
   }
 
   void remove(const std::string& path) override {
     std::lock_guard<std::mutex> lk(mu_);
-    live_.erase(path);
+    if (live_.erase(path) != 0) change_names(NameChange{path, "", nullptr});
+  }
+
+  void sync_dir(const std::string&) override {
+    std::lock_guard<std::mutex> lk(mu_);
+    sync_names();
   }
 
   // The n-th (1-based) mutating call whose description contains filter becomes the crash.
@@ -111,7 +124,11 @@ class MemEnv : public kvdb::Env {
     std::lock_guard<std::mutex> lk(mu_);
     std::mt19937_64 rng(seed);
     auto out = std::make_unique<MemEnv>();
-    const auto& names = crashed_ ? at_crash_ : live_;
+    std::mt19937_64 name_rng(~seed);
+    Names names = durable_names_;
+    for (const NameChange& c : pending_names_) {
+      if (name_rng() % 2 == 0) c.apply(names);
+    }
     for (const auto& kv : names) {
       const Node& n = *kv.second;
       auto copy = std::make_shared<Node>();
@@ -134,6 +151,7 @@ class MemEnv : public kvdb::Env {
       copy->durable = bytes;
       out->live_[kv.first] = copy;
     }
+    out->durable_names_ = out->live_;
     return out;
   }
 
@@ -142,18 +160,26 @@ class MemEnv : public kvdb::Env {
     std::lock_guard<std::mutex> lk(mu_);
     std::mt19937_64 rng(seed);
     auto out = std::make_unique<MemEnv>();
-    const auto& names = crashed_ ? at_crash_ : live_;
-    for (const auto& kv : names) {
-      auto copy = std::make_shared<Node>();
-      copy->live = copy->durable = kv.second->durable;
-      copy->pending = kv.second->pending;
+    std::map<const Node*, std::shared_ptr<Node>> copies;  // a file can have a durable and a newer name
+    auto copy_of = [&](const std::shared_ptr<Node>& node) {
+      if (!node) return node;
+      auto& copy = copies[node.get()];
+      if (copy) return copy;
+      copy = std::make_shared<Node>();
+      copy->live = copy->durable = node->durable;
+      copy->pending = node->pending;
       for (Write& w : copy->pending) {
         if (w.torn) w.bytes.resize(static_cast<size_t>(rng() % (w.bytes.size() + 1)));
         w.torn = false;
         if (copy->live.size() < w.off + w.bytes.size()) copy->live.resize(w.off + w.bytes.size(), 0);
         std::copy(w.bytes.begin(), w.bytes.end(), copy->live.begin() + static_cast<std::ptrdiff_t>(w.off));
       }
-      out->live_[kv.first] = copy;
+      return copy;
+    };
+    for (const auto& kv : crashed_ ? at_crash_ : live_) out->live_[kv.first] = copy_of(kv.second);
+    for (const auto& kv : durable_names_) out->durable_names_[kv.first] = copy_of(kv.second);
+    for (const NameChange& c : pending_names_) {
+      out->pending_names_.push_back(NameChange{c.from, c.to, copy_of(c.node)});
     }
     return out;
   }
@@ -185,6 +211,15 @@ class MemEnv : public kvdb::Env {
     std::vector<unsigned char> live;     // what reads return
     std::vector<unsigned char> durable;  // what survives a power cut for sure
     std::vector<Write> pending;          // writes since the last sync, in order
+  };
+  using Names = std::map<std::string, std::shared_ptr<Node>>;
+  struct NameChange {  // a new file has no `from`, a removed one has no `to`
+    std::string from, to;
+    std::shared_ptr<Node> node;
+    void apply(Names& names) const {
+      if (!from.empty()) names.erase(from);
+      if (!to.empty()) names[to] = node;
+    }
   };
 
   class MemFile : public kvdb::File {
@@ -260,6 +295,18 @@ class MemEnv : public kvdb::Env {
     return true;
   }
 
+  // Caller holds mu_.
+  void change_names(NameChange c) {
+    if (!crashed_) pending_names_.push_back(std::move(c));
+  }
+
+  // The directory sync. Caller holds mu_.
+  void sync_names() {
+    if (crashed_ || tick("directory sync")) return;
+    pending_names_.clear();
+    durable_names_ = live_;
+  }
+
   // True once, for the call that fail_at picked. Caller holds mu_.
   bool take_fault() {
     const bool due = fault_due_;
@@ -268,8 +315,10 @@ class MemEnv : public kvdb::Env {
   }
 
   mutable std::mutex mu_;
-  std::map<std::string, std::shared_ptr<Node>> live_;
-  std::map<std::string, std::shared_ptr<Node>> at_crash_;  // directory as it was at the crash
+  Names live_;
+  Names at_crash_;       // directory as it was at the crash
+  Names durable_names_;  // names that survive a power cut for sure
+  std::vector<NameChange> pending_names_;  // changes since the last directory sync, in order
   uint64_t countdown_ = 0;
   std::string filter_;
   uint64_t fault_countdown_ = 0;

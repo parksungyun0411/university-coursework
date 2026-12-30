@@ -393,6 +393,52 @@ void test_power_cut_while_reopening_after_kill() {
   tally.print("power cut while reopening after a kill");
 }
 
+// The same two failures while the database is being created, at every pair of file operations. No
+// write has been acknowledged yet, but the files left behind must open as an empty database.
+void test_power_cut_after_kill_while_creating() {
+  size_t runs = 0, unusable = 0;
+  std::string first;
+  uint64_t kills;
+  {
+    MemEnv dry;
+    auto db = Db::open(dry, "t", crash_options());
+    kills = dry.mutating_calls();
+  }
+  for (uint64_t kill = 1; kill <= kills; ++kill) {
+    MemEnv env;
+    env.crash_at(kill);
+    Db::open(env, "t", crash_options());
+    CHECK(env.crashed());
+    for (uint64_t cut = 1;; ++cut) {
+      bool cut_while_open = true;
+      for (uint64_t seed = 0; seed < scaled(40) && cut_while_open; ++seed) {
+        auto killed = env.process_kill_image(seed);
+        killed->crash_at(cut);
+        auto reopened = Db::open(*killed, "t", crash_options());
+        cut_while_open = killed->crashed();
+        if (!cut_while_open) break;
+        auto disk = killed->power_loss_image(seed);
+        ++runs;
+        try {
+          auto db = Db::open(*disk, "t", crash_options());
+          db->check();
+          CHECK(dump(*db).empty());
+          db->put(1, 10);
+          CHECK((dump(*db) == Model{{1, 10}}));
+        } catch (const DbError& e) {
+          if (unusable++ == 0) {
+            first = "killed at " + env.crash_point() + ", power cut at " + killed->crash_point() + ": " + e.what();
+          }
+        }
+      }
+      if (!cut_while_open) break;
+    }
+  }
+  std::printf("  %zu runs over %llu kill points, %zu left a database that does not open\n", runs,
+              static_cast<unsigned long long>(kills), unusable);
+  CHECK_MSG(unusable == 0, "%s", first.c_str());
+}
+
 // Without sync on commit, a crash may lose recent operations, but what survives is always the
 // result of the first k operations for some k, with batches whole.
 void test_no_sync_keeps_a_prefix() {
@@ -654,6 +700,7 @@ int main() {
                               {"crash_during_log_io", test_crash_during_log_io},
                               {"crash_after_batch_commit", test_crash_after_batch_commit},
                               {"power_cut_while_reopening_after_kill", test_power_cut_while_reopening_after_kill},
+                              {"power_cut_after_kill_while_creating", test_power_cut_after_kill_while_creating},
                               {"no_sync_keeps_a_prefix", test_no_sync_keeps_a_prefix},
                               {"unchanged_write_reports_what_it_saw", test_unchanged_write_reports_what_it_saw},
                               {"log_error_stops_writes", test_log_error_stops_writes},
