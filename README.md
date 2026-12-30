@@ -19,7 +19,7 @@
 | 2-1 | [`2-1-data-structures`](./2-1-data-structures) | 자료구조 및 알고리즘 | Linked List, Stack, Queue 직접 구현 | C |
 | 2-1 | [`2-1-system-programming`](./2-1-system-programming) | 시스템 프로그래밍 | fork/pipe 프로세스 통신, 파일 I/O | C |
 | 2-2 | [`2-2-algorithms`](./2-2-algorithms) | 알고리즘 | Prim, Dijkstra, Cut Vertex | Java, C++ |
-| 2-2 | [`2-2-database`](./2-2-database) | 데이터베이스 | B+Tree, Slotted Page 과제의 강의 뼈대 코드 | C++ |
+| 2-2 | [`2-2-database`](./2-2-database) | 데이터베이스 | B+Tree, Slotted Page 과제 (제출본이 남아 있지 않아 코드 없음) | - |
 | - | [`2-2-database-advanced`](./2-2-database-advanced) | (과제 아님, 2026년 개인 구현) | B+Tree 저장 엔진: 삭제·범위 검색, 버퍼 풀, WAL 복구, 동시성 | C++ |
 | 3-1 | [`3-1-statistical-computing`](./3-1-statistical-computing) | 통계전산처리 | Python 통계 기법 구현 (확률분포·검정·회귀) | Python, Jupyter |
 | 4-1 | [`4-1-regression-analysis`](./4-1-regression-analysis) | 회귀분석 텀 프로젝트 | 축구 팀 시즌 기록으로 승점을 예측하는 다중회귀 | R |
@@ -37,7 +37,7 @@
 - **2-1 자료구조**: Linked List, Stack, Queue를 C로 직접 구현
 - **2-1 시스템 프로그래밍**: 리눅스 환경, pipe / fork / file I/O
 - **2-2 알고리즘**: Prim, Dijkstra, Cut Vertex 알고리즘을 Java/C++로 구현
-- **2-2 데이터베이스**: Slotted Page Structure와 B+Tree(DBMS 내부 구조) 과제. 제출한 구현본은 남아 있지 않고 강의 뼈대만 있음. 2026년에 따로 만든 저장 엔진은 [`2-2-database-advanced`](./2-2-database-advanced)에 있음
+- **2-2 데이터베이스**: Slotted Page Structure와 B+Tree(DBMS 내부 구조) 과제. 제출본이 남아 있지 않아 코드를 싣지 않음. 2026년에 따로 만든 저장 엔진은 [`2-2-database-advanced`](./2-2-database-advanced)에 있음
 
 ### 3학년 (2024)
 - **3-1 통계전산처리**: Python으로 통계 기법 구현 (Jupyter Notebook + py 과제)
@@ -63,9 +63,10 @@
 - `1-2-java-programming/final_exam.java`: 클래스 선언만 있는 미완성 파일. 파일 이름을 `final.java`에서 바꾸고, 인코딩을 EUC-KR에서 UTF-8로 바꾸고, import 문에 빠진 세미콜론을 붙이고, 클래스 이름에서 한글을 빼고, 설명 주석을 붙였다.
 - `1-2-java-programming/hw2.java`, `hw3.java`: `package` 선언을 지웠다.
 - `2-2-algorithms/prim_cpp.cpp`: `<bits/stdc++.h>`를 표준 헤더로 바꿨다. 이때 EUC-KR 한글 주석 두 줄이 깨졌고, 2026-10-28에 원래 문구를 UTF-8로 되살렸다.
-- `2-2-database/btree.hpp`, `page.hpp`: 강의에서 받은 헤더가 저장소에 없어서 `.cpp`를 보고 새로 만든 헤더다. 원래 헤더와 다를 수 있다.
 - `3-1-statistical-computing/hw2.py`: scipy에서 없어진 `sp.sum` 등 4곳을 numpy 함수로 바꿨다.
 - `4-2-nonparametric-statistics/final.R`: Windows 절대 경로를 상대 경로로 바꿨다.
+
+2026-12-30에 `2-2-database`에 있던 강의 뼈대 코드를 지웠다. 직접 작성한 구현이 아니기 때문이다. 같은 날 `3-1-statistical-computing/final_notebook.ipynb`의 출력에서 경고문을 지웠고, 코드와 결과는 그대로 두었다.
 
 그 밖의 실행 오류(예: Java Prim·Dijkstra의 예외, R 스크립트·노트북의 Windows 경로)는 고치지 않고 폴더별 README에 적어 두었다.
 
